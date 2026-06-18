@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>checklist de viagem</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js" defer></script>
+</head>
+
+<body>
+  <main class="app">
+
+    <section class="topo">
+      <span>escreva seu checklist aqui!!</span>
+      <h1>minha mala antes do embarque</h1>
+      <p>um checklist simples para não esquecer nada importante antes da viagem.</p>
+    </section>
+
+    <section class="conteudo">
+    <!-- caixa de adicionar itens aqui -->
+      <div class="caixa-adicionar">
+        <input type="text" id="item" placeholder="Digite algo para levar...">
+
+        <button id="botaoAdicionar" class="btn-uiverse">
+          <span>Adicionar</span>
+        </button>
+      </div>
+
+      <!-- aqui está tabela de itens :) -->
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+
+      <p class="rodape">
+        atividade do vini! checklist para viagem, para não esquecer nada importante antes do embarque.
+      </p>
+
+    </section>
+
+  </main>
+</body>
+</html>

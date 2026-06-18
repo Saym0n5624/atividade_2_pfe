@@ -1,0 +1,326 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Lucida Console", "Courier New", monospace;
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #0f051a,
+    #1b0830,
+    #2b0b4f,
+    #3d116d
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  color: #1f2937;
+}
+
+.app {
+  width: 100%;
+  max-width: 850px;
+  background: #fffaff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.topo {
+  background: linear-gradient(135deg, #6d00a8, #d946ef);
+  color: white;
+  padding: 35px;
+}
+
+.topo span {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.22);
+  color: white;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.topo h1 {
+  margin-top: 18px;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.topo p {
+  margin-top: 10px;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+.conteudo {
+  padding: 30px;
+}
+
+.caixa-adicionar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex: 1;
+  border: none;
+  background: #f3e8ff;
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 16px;
+  outline: none;
+  color: #2b0b4f;
+}
+
+input::placeholder {
+  color: #8b5cf6;
+}
+
+input:focus {
+  background: white;
+  box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.3);
+}
+
+/* botão adicionar estilo Uiverse */
+.btn-uiverse {
+  --fancy-button-gradient-0: #8d49fd;
+  --fancy-button-gradient-50: #7f56f3;
+  --fancy-button-gradient-100: #5691f3;
+  --fancy-button-inner-shadow-top: rgba(233, 209, 255, 0.2);
+  --fancy-button-inner-shadow-top-lg: rgba(9, 12, 60, 0.1);
+  --fancy-button-inner-shadow-bottom: rgba(137, 222, 246, 0.3);
+  --fancy-button-shine-top: #e9d1ff;
+  --fancy-button-shine-bottom: #adfff9;
+
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 21px;
+  text-shadow: 0px 0.5px 0.5px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  z-index: 1;
+  border-radius: 25px;
+  color: #fff;
+  flex-shrink: 0;
+
+  background-image: linear-gradient(
+    to bottom,
+    var(--fancy-button-gradient-0) 0%,
+    var(--fancy-button-gradient-50) 50%,
+    var(--fancy-button-gradient-100) 100%
+  );
+
+  box-shadow:
+    0px 4px 12px rgba(9, 12, 60, 0.15),
+    0px 2px 8px rgba(9, 12, 60, 0.15),
+    0px 1px 3px var(--fancy-button-inner-shadow-top-lg),
+    inset 0px 1px 1px var(--fancy-button-inner-shadow-top),
+    inset 0px -1px 3px var(--fancy-button-inner-shadow-bottom);
+}
+
+.btn-uiverse::before,
+.btn-uiverse::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  will-change: transform;
+}
+
+.btn-uiverse::before {
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--fancy-button-shine-top);
+  width: 96px;
+  height: 6px;
+  top: -3px;
+  opacity: 0.6;
+  filter: blur(6px);
+  transition: opacity 0.25s;
+}
+
+.btn-uiverse::after {
+  inset: 0;
+  background-size: cover;
+  z-index: 2;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.btn-uiverse span {
+  display: block;
+  padding: 12px 24px;
+  border-radius: inherit;
+  overflow: hidden;
+  position: relative;
+  background-image: linear-gradient(
+    to bottom,
+    var(--fancy-button-shine-top),
+    transparent 8px
+  );
+  background-position: 0 -6px;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.btn-uiverse span::before,
+.btn-uiverse span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background-color: var(--fancy-button-shine-bottom);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  will-change: transform;
+}
+
+.btn-uiverse span::before {
+  width: 92px;
+  height: 8px;
+  bottom: -4px;
+  opacity: 0.75;
+  filter: blur(6px);
+}
+
+.btn-uiverse span::after {
+  width: 112px;
+  height: 1px;
+  bottom: 0;
+  opacity: 0.9;
+  filter: blur(1px);
+}
+
+.btn-uiverse:hover span::before {
+  opacity: 0.8;
+  transform: translateX(-50%) scale(1.25);
+}
+
+.btn-uiverse:hover span::after {
+  opacity: 1;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+th {
+  text-align: left;
+  font-size: 13px;
+  color: #7e22ce;
+  padding: 0 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+td {
+  background: #ffffff;
+  padding: 18px 16px;
+  box-shadow: 0 8px 20px rgba(88, 28, 135, 0.08);
+}
+
+td:first-child {
+  border-radius: 18px 0 0 18px;
+  font-weight: 600;
+  color: #2b0b4f;
+}
+
+td:last-child {
+  border-radius: 0 18px 18px 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.btn {
+  border: none;
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-ok {
+  background: #dcfce7;
+  color: #166534;
+  margin-right: 6px;
+}
+
+.btn-remove {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.feito td {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.feito td:first-child {
+  text-decoration: line-through;
+}
+
+.rodape {
+  margin-top: 22px;
+  color: #6b7280;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 18px;
+  }
+
+  .topo {
+    padding: 28px;
+  }
+
+  .topo h1 {
+    font-size: 28px;
+  }
+
+  .conteudo {
+    padding: 24px;
+  }
+
+  .caixa-adicionar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-uiverse {
+    align-self: center;
+  }
+
+  .btn-uiverse span {
+    padding: 14px 28px;
+  }
+
+  td:last-child {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}
